@@ -1,24 +1,47 @@
+
 #include <stdio.h>
 #include <string.h>
+#include <ctype.h>
 #include <stdlib.h>
 #include <time.h>
+
 int main() {
-    char str[100];
-    int i,n,j,temp, vowels = 0, consonants = 0;
+    char str[100], temp;
+    int i, j, n;
+    int vowels = 0, consonants = 0;
+    int numbers = 0, special = 0;
+
     printf("Enter a string: ");
     fgets(str, sizeof(str), stdin);
-    for (i = 0; i < strlen(str); i++) {
-        if (str[i] == 'a' || str[i] == 'e' || str[i] == 'i' || str[i] == 'o' || str[i] == 'u' || str[i] == 'A' || str[i] == 'E' || str[i] == 'I' || str[i] == 'O' || str[i] == 'U') {
-            vowels++;
-        } else if ((str[i] >= 'a' && str[i] <= 'z') || (str[i] >= 'A' && str[i] <= 'Z')) {
-            consonants++;
+
+    str[strcspn(str, "\n")] = '\0';
+
+    // Count vowels, consonants, numbers and special characters
+    for (i = 0; str[i] != '\0'; i++) {
+        char ch = tolower((unsigned char)str[i]);
+
+        if (isalpha((unsigned char)str[i])) {
+            if (ch == 'a' || ch == 'e' || ch == 'i' ||
+                ch == 'o' || ch == 'u')
+                vowels++;
+            else
+                consonants++;
+        }
+        else if (isdigit((unsigned char)str[i])) {
+            numbers++;
+        }
+        else if (!isspace((unsigned char)str[i])) {
+            special++;
         }
     }
-    printf("Number of vowels: %d\n", vowels);
-    printf("Number of consonants: %d\n", consonants);
 
+    printf("\nVowels = %d", vowels);
+    printf("\nConsonants = %d", consonants);
+    printf("\nNumbers = %d", numbers);
+    printf("\nSpecial characters = %d", special);
 
-        n = strlen(str);
+    // Randomly scramble the string
+    n = strlen(str);
     srand(time(NULL));
 
     for (i = n - 1; i > 0; i--) {
@@ -29,7 +52,7 @@ int main() {
         str[j] = temp;
     }
 
-    printf("Scrambled string = %s\n", str);
+    printf("\nScrambled string = %s\n", str);
 
     return 0;
 }
